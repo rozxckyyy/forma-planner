@@ -1,0 +1,27 @@
+services:
+  forma:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "3000"
+    volumes:
+      - forma-data:/app/.forma-data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - forma
+    environment:
+      FORMA_DOMAIN: ${FORMA_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+volumes:
+  forma-data:
+  caddy-data:
+  caddy-config:

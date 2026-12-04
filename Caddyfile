@@ -1,0 +1,5 @@
+{$FORMA_DOMAIN:localhost} {
+    encode zstd gzip
+    header X-Content-Type-Options nosniff
+    reverse_proxy forma:3000
+}

@@ -1,0 +1,10 @@
+.next
+node_modules
+dist
+*.zip
+forma.html
+.env
+.git
+.DS_Store
+library-read-*
+.forma-data/
